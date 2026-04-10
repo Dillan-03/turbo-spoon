@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Turpo Spoon</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="popup">
+    <header class="popup-header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Turpo Spoon</h1>
+      </div>
+      <div class="header-actions">
+        <button id="refresh-btn" class="icon-btn" title="Refresh now" aria-label="Refresh now">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path fill="currentColor" d="M8 3a5 5 0 0 1 4.546 2.914l.69-.69A.75.75 0 0 1 14.5 5.75v3a.75.75 0 0 1-.75.75h-3a.75.75 0 0 1-.53-1.28l.97-.97A3.5 3.5 0 1 0 11.5 8a.75.75 0 0 1 1.5 0 5 5 0 1 1-5-5z"/>
+          </svg>
+        </button>
+        <button id="mark-all-btn" class="text-btn" title="Mark all as read">Mark all read</button>
+        <button id="options-btn" class="icon-btn" title="Open settings" aria-label="Open settings">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path fill="currentColor" d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/>
+            <path fill="currentColor" d="M9.796 1.343a1.5 1.5 0 0 0-3.592 0l-.094.319a.5.5 0 0 1-.69.286l-.3-.137a1.5 1.5 0 0 0-1.99 1.99l.138.3a.5.5 0 0 1-.287.69l-.319.094a1.5 1.5 0 0 0 0 3.592l.319.094a.5.5 0 0 1 .287.69l-.138.3a1.5 1.5 0 0 0 1.99 1.99l.3-.138a.5.5 0 0 1 .69.287l.094.319a1.5 1.5 0 0 0 3.592 0l.094-.319a.5.5 0 0 1 .69-.287l.3.138a1.5 1.5 0 0 0 1.99-1.99l-.138-.3a.5.5 0 0 1 .287-.69l.319-.094a1.5 1.5 0 0 0 0-3.592l-.319-.094a.5.5 0 0 1-.287-.69l.138-.3a1.5 1.5 0 0 0-1.99-1.99l-.3.138a.5.5 0 0 1-.69-.287l-.094-.319z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="status" class="status" hidden></div>
+
+    <main id="list" class="list" aria-live="polite"></main>
+
+    <template id="item-template">
+      <button class="item" type="button">
+        <span class="item-badge"></span>
+        <span class="item-body">
+          <span class="item-title"></span>
+          <span class="item-meta">
+            <span class="item-type"></span>
+            <span class="item-sep">·</span>
+            <span class="item-repo"></span>
+          </span>
+        </span>
+        <span class="item-dismiss" role="button" aria-label="Mark as read" title="Mark as read">
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+            <path fill="currentColor" d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06z"/>
+          </svg>
+        </span>
+      </button>
+    </template>
+
+    <footer class="popup-footer">
+      <span id="last-sync" class="muted">—</span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

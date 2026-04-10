@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Turpo Spoon — UI preview</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body.preview {
+        margin: 0;
+        padding: 32px;
+        background: #f6f8fa;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        color: #24292f;
+      }
+      @media (prefers-color-scheme: dark) {
+        body.preview { background: #010409; color: #e6edf3; }
+      }
+      .preview-header {
+        max-width: 1100px;
+        margin: 0 auto 24px;
+      }
+      .preview-header h1 { margin: 0 0 4px; font-size: 22px; }
+      .preview-header p { margin: 0; opacity: 0.7; font-size: 13px; }
+      .screens {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 32px;
+        align-items: start;
+      }
+      .screen {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .screen-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        opacity: 0.6;
+      }
+      .frame {
+        border-radius: 12px;
+        box-shadow: 0 12px 40px rgba(31, 35, 40, 0.12), 0 2px 6px rgba(31, 35, 40, 0.06);
+        overflow: hidden;
+        background: var(--bg, #fff);
+      }
+      .popup-frame { width: 380px; }
+      .options-frame {
+        width: 100%;
+        max-width: 720px;
+        padding: 0;
+      }
+      .toolbar-mock {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        background: #f6f8fa;
+        border-bottom: 1px solid #d0d7de;
+        font-size: 12px;
+        color: #57606a;
+      }
+      @media (prefers-color-scheme: dark) {
+        .toolbar-mock { background: #161b22; border-color: #30363d; color: #848d97; }
+      }
+      .toolbar-mock .tb-icon {
+        position: relative;
+        width: 22px;
+        height: 22px;
+        border-radius: 4px;
+        background: #0969da;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 11px;
+      }
+      .toolbar-mock .tb-badge {
+        position: absolute;
+        right: -4px;
+        bottom: -4px;
+        min-width: 14px;
+        height: 14px;
+        padding: 0 3px;
+        border-radius: 7px;
+        background: #d73a49;
+        color: #fff;
+        font-size: 9px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1.5px solid #f6f8fa;
+      }
+      iframe {
+        display: block;
+        width: 100%;
+        border: 0;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body class="preview">
+    <div class="preview-header">
+      <h1>Turpo Spoon — UI preview</h1>
+      <p>A static preview of both surfaces. Sample data only; no network calls are made.</p>
+    </div>
+
+    <div class="screens">
+      <div class="screen">
+        <div class="screen-label">Popup (380 × 560)</div>
+        <div class="frame popup-frame">
+          <div class="toolbar-mock">
+            <span class="tb-icon">
+              TS
+              <span class="tb-badge">3</span>
+            </span>
+            <span>Chrome toolbar</span>
+          </div>
+          <div id="popup-mount"></div>
+        </div>
+      </div>
+
+      <div class="screen">
+        <div class="screen-label">Options page</div>
+        <div class="frame options-frame">
+          <div id="options-mount"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ---------- Popup mock ----------
+      const popupHtml = `
+        <div class="popup" style="width:100%;max-height:none;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;">
+          <header class="popup-header">
+            <div class="brand">
+              <span class="brand-dot"></span>
+              <h1>Turpo Spoon</h1>
+            </div>
+            <div class="header-actions">
+              <button class="icon-btn" title="Refresh">
+                <svg viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M8 3a5 5 0 0 1 4.546 2.914l.69-.69A.75.75 0 0 1 14.5 5.75v3a.75.75 0 0 1-.75.75h-3a.75.75 0 0 1-.53-1.28l.97-.97A3.5 3.5 0 1 0 11.5 8a.75.75 0 0 1 1.5 0 5 5 0 1 1-5-5z"/></svg>
+              </button>
+              <button class="text-btn">Mark all read</button>
+              <button class="icon-btn" title="Settings">
+                <svg viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/><path fill="currentColor" d="M9.796 1.343a1.5 1.5 0 0 0-3.592 0l-.094.319a.5.5 0 0 1-.69.286l-.3-.137a1.5 1.5 0 0 0-1.99 1.99l.138.3a.5.5 0 0 1-.287.69l-.319.094a1.5 1.5 0 0 0 0 3.592l.319.094a.5.5 0 0 1 .287.69l-.138.3a1.5 1.5 0 0 0 1.99 1.99l.3-.138a.5.5 0 0 1 .69.287l.094.319a1.5 1.5 0 0 0 3.592 0l.094-.319a.5.5 0 0 1 .69-.287l.3.138a1.5 1.5 0 0 0 1.99-1.99l-.138-.3a.5.5 0 0 1 .287-.69l.319-.094a1.5 1.5 0 0 0 0-3.592l-.319-.094a.5.5 0 0 1-.287-.69l.138-.3a1.5 1.5 0 0 0-1.99-1.99l-.3.138a.5.5 0 0 1-.69-.287l-.094-.319z"/></svg>
+              </button>
+            </div>
+          </header>
+          <main class="list">
+            <div class="group-header">Mentions (1)</div>
+            <button class="item" type="button">
+              <span class="item-badge" data-kind="mention">@</span>
+              <span class="item-body">
+                <span class="item-title">Re: Should we migrate the auth layer to passkeys?</span>
+                <span class="item-meta"><span>Mention</span><span class="item-sep">·</span><span>acme/web-app</span></span>
+              </span>
+              <span class="item-dismiss"><svg viewBox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06z"/></svg></span>
+            </button>
+
+            <div class="group-header">Pull requests (2)</div>
+            <button class="item" type="button">
+              <span class="item-badge" data-kind="review">R</span>
+              <span class="item-body">
+                <span class="item-title">Add ETag caching to notifications poller</span>
+                <span class="item-meta"><span>Review requested</span><span class="item-sep">·</span><span>acme/turpo-spoon</span></span>
+              </span>
+              <span class="item-dismiss"><svg viewBox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06z"/></svg></span>
+            </button>
+            <button class="item" type="button">
+              <span class="item-badge" data-kind="pr">PR</span>
+              <span class="item-body">
+                <span class="item-title">Extract filter logic into its own module for testing</span>
+                <span class="item-meta"><span>Pull request</span><span class="item-sep">·</span><span>acme/turpo-spoon</span></span>
+              </span>
+              <span class="item-dismiss"><svg viewBox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06z"/></svg></span>
+            </button>
+          </main>
+          <footer class="popup-footer"><span class="muted">Last sync 12s ago</span></footer>
+        </div>
+      `;
+
+      const emptyHtml = `
+        <div class="popup" style="width:100%;display:flex;flex-direction:column;font-family:inherit;font-size:13px;">
+          <header class="popup-header">
+            <div class="brand"><span class="brand-dot"></span><h1>Turpo Spoon</h1></div>
+            <div class="header-actions">
+              <button class="text-btn">Mark all read</button>
+            </div>
+          </header>
+          <main class="list">
+            <div class="empty">
+              <div class="empty-emoji">✓</div>
+              <div class="empty-title">No important notifications</div>
+              <div class="empty-sub">You're clear. We'll check again every couple of minutes.</div>
+            </div>
+          </main>
+          <footer class="popup-footer"><span class="muted">Last sync just now</span></footer>
+        </div>
+      `;
+
+      // Show the populated one by default; click to toggle with empty state.
+      const mount = document.getElementById('popup-mount');
+      let showingEmpty = false;
+      mount.innerHTML = popupHtml;
+      mount.addEventListener('click', (e) => {
+        // Ignore clicks inside the item — let them look interactive.
+        showingEmpty = !showingEmpty;
+        mount.innerHTML = showingEmpty ? emptyHtml : popupHtml;
+      });
+
+      // ---------- Options mock ----------
+      const optionsHtml = `
+        <div class="options" style="max-width:none;margin:0;padding:28px 32px;font-size:14px;font-family:inherit;">
+          <h1 style="font-size:22px;margin:0 0 4px;">Turpo Spoon</h1>
+          <p class="lede" style="margin-top:0;">Cut GitHub notification noise. Only mentions and review requests get through.</p>
+
+          <section class="card">
+            <h2>GitHub authentication</h2>
+            <div class="field">
+              <label>Personal access token</label>
+              <input type="password" placeholder="•••••••••••••  (token saved)" readonly />
+              <span class="hint">Create a PAT with the <code>notifications</code> scope. Stored locally on this device.</span>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary">Save token</button>
+              <button class="btn">Test connection</button>
+              <button class="btn">Remove token</button>
+              <span class="save-status show" style="color:var(--success);">OK — authenticated as @dillan.</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Filters</h2>
+            <label class="checkbox-row"><input type="checkbox" checked /> <span>Include <strong>@mentions</strong> (direct and team)</span></label>
+            <label class="checkbox-row"><input type="checkbox" checked /> <span>Include <strong>review requests</strong></span></label>
+            <label class="checkbox-row"><input type="checkbox" checked /> <span>Include other pull request activity (authored / assigned / commented)</span></label>
+            <label class="checkbox-row"><input type="checkbox" /> <span>Only show threads you are <strong>participating</strong> in</span></label>
+            <label class="checkbox-row"><input type="checkbox" checked /> <span>Ignore bot noise (dependabot, renovate, etc.)</span></label>
+
+            <div class="field" style="margin-top:8px;">
+              <label>Bot names to ignore (comma-separated)</label>
+              <input type="text" value="dependabot, renovate, github-actions, codecov, mergify" />
+              <span class="hint">Matches repository owners, repo names, and notification titles.</span>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary">Save settings</button>
+            </div>
+          </section>
+        </div>
+      `;
+      document.getElementById('options-mount').innerHTML = optionsHtml;
+    </script>
+  </body>
+</html>

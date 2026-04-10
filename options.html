@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Turpo Spoon — Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="options">
+    <h1>Turpo Spoon</h1>
+    <p class="lede">Cut GitHub notification noise. Only mentions and review requests get through.</p>
+
+    <section class="card">
+      <h2>GitHub authentication</h2>
+      <div class="field">
+        <label for="token">Personal access token</label>
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…" />
+        <span class="hint">
+          Create a fine-grained or classic PAT with the <code>notifications</code> scope at
+          <a href="https://github.com/settings/tokens" target="_blank" rel="noopener noreferrer">github.com/settings/tokens</a>.
+          It is stored locally in <code>chrome.storage.local</code> on this device.
+        </span>
+      </div>
+      <div class="actions">
+        <button id="save-token" class="btn btn-primary">Save token</button>
+        <button id="test-token" class="btn">Test connection</button>
+        <button id="clear-token" class="btn">Remove token</button>
+        <span id="token-status" class="save-status"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Filters</h2>
+      <label class="checkbox-row">
+        <input type="checkbox" id="includeMentions" />
+        <span>Include <strong>@mentions</strong> (direct and team)</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="includeReviewRequested" />
+        <span>Include <strong>review requests</strong></span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="includePullRequests" />
+        <span>Include other pull request activity (authored / assigned / commented)</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="onlyParticipating" />
+        <span>Only show threads you are <strong>participating</strong> in</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="ignoreBots" />
+        <span>Ignore bot noise (dependabot, renovate, etc.)</span>
+      </label>
+
+      <div class="field">
+        <label for="botNames">Bot names to ignore (comma-separated)</label>
+        <input id="botNames" type="text" placeholder="dependabot, renovate, github-actions" />
+        <span class="hint">Matches repository owners, repo names, and notification titles.</span>
+      </div>
+
+      <div class="actions">
+        <button id="save-settings" class="btn btn-primary">Save settings</button>
+        <span id="settings-status" class="save-status"></span>
+      </div>
+    </section>
+
+    <script src="options.js"></script>
+  </body>
+</html>
